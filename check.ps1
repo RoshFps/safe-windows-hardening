@@ -1,0 +1,52 @@
+<#
+.SYNOPSIS
+    Read-only security check-up. Changes nothing, needs no admin rights.
+.EXAMPLE
+    .\check.ps1
+#>
+
+function Get-RegValue($Path, $Name) {
+    try { (Get-ItemProperty -Path $Path -Name $Name -ErrorAction Stop).$Name } catch { $null }
+}
+$results = [System.Collections.ArrayList]@()
+function Test-Item($Area, $What, [bool]$Ok, $Fix) {
+    [void]$results.Add([pscustomobject]@{
+        Status = if ($Ok) { 'OK' } else { 'FIX' }; Area = $Area; Check = $What; 'How to fix' = if ($Ok) { '' } else { $Fix }
+    })
+}
+
+# --- Windows' built-in protections (turn these on in Windows Security if they show FIX) ---
+Test-Item 'Base' 'Secure Boot is on' ((Get-RegValue 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' 'UEFISecureBootEnabled') -eq 1) 'Turn on in your BIOS/UEFI settings'
+$dg = Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue
+Test-Item 'Base' 'Memory integrity is running' ($dg.SecurityServicesRunning -contains 2) 'Windows Security > Device security > Core isolation'
+Test-Item 'Base' 'Login secrets are protected (LSA)' ((Get-RegValue 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' 'RunAsPPL') -in 1, 2) 'Windows Security > Device security > Core isolation > Local Security Authority protection'
+$bl = (New-Object -ComObject Shell.Application).NameSpace('C:').Self.ExtendedProperty('System.Volume.BitLockerProtection')
+Test-Item 'Base' 'C: drive is encrypted' ($bl -in 1, 3, 6) 'Settings > Privacy & security > Device encryption (or BitLocker)'
+Test-Item 'Base' 'Firewall is on for every network type' (-not (Get-NetFirewallProfile | Where-Object { -not $_.Enabled })) 'Windows Security > Firewall & network protection'
+Test-Item 'Base' 'Remote Desktop is off' ((Get-RegValue 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' 'fDenyTSConnections') -eq 1) 'Settings > System > Remote Desktop (if you do not use it)'
+Test-Item 'Base' 'Old SMBv1 file sharing is not installed' (-not (Get-Service mrxsmb10 -ErrorAction SilentlyContinue)) 'Turn Windows features on or off > untick SMB 1.0'
+Test-Item 'Base' 'File extensions are visible' ((Get-RegValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'HideFileExt') -eq 0) 'File Explorer > View > Show > File name extensions'
+
+# --- What harden.ps1 sets ---
+$safeDns = '9.9.9.9', '149.112.112.112', '1.1.1.2', '1.0.0.2', '1.1.1.3', '1.0.0.3'
+$dnsOk = $true
+foreach ($nic in Get-NetAdapter -Physical | Where-Object Status -eq 'Up') {
+    $first = (Get-DnsClientServerAddress -InterfaceIndex $nic.ifIndex -AddressFamily IPv4).ServerAddresses | Select-Object -First 1
+    if ($first -notin $safeDns -and $first -notmatch '^127\.') { $dnsOk = $false }
+}
+Test-Item 'harden' 'DNS blocks known malware sites' $dnsOk 'Run harden.ps1 (or use a VPN with malware filtering on)'
+Test-Item 'harden' 'LLMNR is off' ((Get-RegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient' 'EnableMulticast') -eq 0) 'Run harden.ps1'
+$nb = Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces' | Where-Object { (Get-RegValue $_.PSPath 'NetbiosOptions') -ne 2 }
+Test-Item 'harden' 'NetBIOS is off on every adapter' (-not $nb) 'Run harden.ps1'
+Test-Item 'harden' 'Incoming mDNS blocked on public Wi-Fi' ([bool](Get-NetFirewallRule -Direction Inbound -Action Block -Enabled True | Where-Object { $_.Profile.ToString() -match 'Public|Any' } | Get-NetFirewallPortFilter | Where-Object LocalPort -eq '5353')) 'Run harden.ps1'
+Test-Item 'harden' 'Network Discovery over Teredo is closed' (-not (Get-NetFirewallRule -Name 'NETDIS-SSDPSrv-In-UDP-Teredo', 'NETDIS-UPnPHost-In-TCP-Teredo' -ErrorAction SilentlyContinue | Where-Object Enabled -eq 'True')) 'Run harden.ps1'
+$openApps = Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True | Where-Object { -not $_.Group -and ($_.Profile -eq 'Any' -or $_.Profile.ToString() -match 'Public') } |
+    Where-Object { $p = ($_ | Get-NetFirewallApplicationFilter).Program; $p -and $p -ne 'Any' }
+Test-Item 'harden' "No apps accept connections on public Wi-Fi ($(@($openApps).Count) found)" (-not $openApps) 'Run harden.ps1'
+Test-Item 'harden' 'Remote Assistance is off' ((Get-RegValue 'HKLM:\SYSTEM\CurrentControlSet\Control\Remote Assistance' 'fAllowToGetHelp') -eq 0) 'Run harden.ps1'
+Test-Item 'harden' 'AutoPlay is off' ((Get-RegValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers' 'DisableAutoplay') -eq 1) 'Run harden.ps1'
+Test-Item 'harden' 'Print Spooler refuses remote connections' ((Get-RegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers' 'RegisterSpoolerRemoteRpcEndPoint') -eq 2) 'Run harden.ps1'
+
+$results | Format-Table -AutoSize -Wrap
+$fix = @($results | Where-Object Status -eq 'FIX').Count
+if ($fix) { Write-Host "$fix thing(s) to fix." -ForegroundColor Yellow } else { Write-Host 'Looking good - nothing to fix.' -ForegroundColor Green }

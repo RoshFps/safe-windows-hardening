@@ -1,0 +1,4 @@
+# Machine-specific backups and logs stay on your PC
+backup.json
+backup.json.restored-*
+*.log
