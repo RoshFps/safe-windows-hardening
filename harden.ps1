@@ -38,6 +38,12 @@ $state = [ordered]@{
     CreatedRules   = [System.Collections.ArrayList]@($backup.CreatedRules   | Where-Object { $_ })
 }
 
+# Written after every record, before the change it describes, so an interrupted run can still be undone.
+function Save-Backup {
+    if ($WhatIfPreference) { return }
+    [pscustomobject]$state | ConvertTo-Json -Depth 4 | Set-Content -Path $BackupPath -Encoding UTF8 -ErrorAction Stop
+}
+
 function Get-RegValue($Path, $Name) {
     try { (Get-ItemProperty -Path $Path -Name $Name -ErrorAction Stop).$Name } catch { $null }
 }
@@ -50,6 +56,7 @@ function Set-RegDword($Path, $Name, $Value) {
     }
     if (-not ($state.Registry | Where-Object { "$($_.Path)\$($_.Name)" -eq $key })) {
         [void]$state.Registry.Add([pscustomobject]@{ Path = $Path; Name = $Name; Value = (Get-RegValue $Path $Name) })
+        Save-Backup
     }
     if (-not (Test-Path $Path)) { New-Item -Path $Path -Force | Out-Null }
     New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType DWord -Force | Out-Null
@@ -101,6 +108,7 @@ if (-not $SkipDns) {
                 $v4 = Get-RegValue "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($nic.InterfaceGuid)" 'NameServer'
                 $v6 = Get-RegValue "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters\Interfaces\$($nic.InterfaceGuid)" 'NameServer'
                 [void]$state.Dns.Add([pscustomobject]@{ Guid = $nic.InterfaceGuid; Name = $nic.Name; IPv4 = "$v4"; IPv6 = "$v6" })
+                Save-Backup
             }
             Set-DnsClientServerAddress -InterfaceIndex $nic.ifIndex -ServerAddresses ($dnsV4 + $dnsV6)
             if (-not $WhatIfPreference) { Write-Host "   $($nic.Name): set" }
@@ -127,9 +135,9 @@ Step 'Turn off NetBIOS over TCP/IP on every adapter' {
 Step 'Block incoming mDNS on public networks' {
     $name = 'SafeHardening-Block-mDNS-In-Public'
     if (-not (Get-NetFirewallRule -Name $name -ErrorAction SilentlyContinue)) {
+        if (-not $WhatIfPreference) { [void]$state.CreatedRules.Add($name); Save-Backup }
         New-NetFirewallRule -Name $name -DisplayName 'Block mDNS inbound (Public)' -Direction Inbound `
             -Protocol UDP -LocalPort 5353 -Profile Public -Action Block | Out-Null
-        if (-not $WhatIfPreference) { [void]$state.CreatedRules.Add($name) }
     }
 }
 
@@ -137,7 +145,7 @@ Step 'Close Network Discovery over Teredo' {
     $rules = Get-NetFirewallRule -Name 'NETDIS-SSDPSrv-In-UDP-Teredo', 'NETDIS-UPnPHost-In-TCP-Teredo' -ErrorAction SilentlyContinue |
         Where-Object Enabled -eq 'True'
     foreach ($r in $rules) {
-        if ($state.DisabledRules -notcontains $r.Name) { [void]$state.DisabledRules.Add($r.Name) }
+        if ($state.DisabledRules -notcontains $r.Name) { [void]$state.DisabledRules.Add($r.Name); Save-Backup }
         Disable-NetFirewallRule -Name $r.Name
     }
 }
@@ -156,6 +164,7 @@ if (-not $SkipAppFirewallRules) {
             if (-not $new) { $new = 'Private' }
             if (-not ($state.FirewallRules | Where-Object Name -eq $r.Name)) {
                 [void]$state.FirewallRules.Add([pscustomobject]@{ Name = $r.Name; Profile = $old })
+                Save-Backup
             }
             Set-NetFirewallRule -Name $r.Name -Profile $new
             Write-Host "   $($r.DisplayName): $old -> $new"
@@ -168,7 +177,7 @@ Step 'Turn off Remote Assistance invitations' {
     Set-RegDword 'HKLM:\SYSTEM\CurrentControlSet\Control\Remote Assistance' 'fAllowToGetHelp' 0
     $rules = Get-NetFirewallRule -Group '@FirewallAPI.dll,-33002' -ErrorAction SilentlyContinue | Where-Object Enabled -eq 'True'
     foreach ($r in $rules) {
-        if ($state.DisabledRules -notcontains $r.Name) { [void]$state.DisabledRules.Add($r.Name) }
+        if ($state.DisabledRules -notcontains $r.Name) { [void]$state.DisabledRules.Add($r.Name); Save-Backup }
         Disable-NetFirewallRule -Name $r.Name
     }
 }
@@ -185,7 +194,7 @@ Step 'Stop other machines talking to your Print Spooler (local printing still wo
 
 # ---------- save the backup ----------
 if (-not $WhatIfPreference) {
-    [pscustomobject]$state | ConvertTo-Json -Depth 4 | Set-Content -Path $BackupPath -Encoding UTF8
+    Save-Backup
     Write-Host "`nAll set. Original settings saved to $BackupPath (keep it for undo.ps1)." -ForegroundColor Green
     Write-Host 'Restart once so every adapter picks up the NetBIOS change.'
 } else {
