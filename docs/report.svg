@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1104" width="860" height="1104" role="img" aria-label="Example check-up report with simulated results"><title>Example check-up report with simulated results</title><style>text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style><rect width="860" height="1104" fill="#f4f6f8"/><rect x="0" y="0" width="860" height="1103.5" fill="#f4f6f8"/>
+<text x="18" y="53.9" font-size="24" font-weight="700" fill="#1c2430" textLength="329.4">Windows security check-up</text>
+<text x="18" y="83.8" font-size="15" fill="#55606f" textLength="423">2026-12-22 02:20. Read-only check, nothing was changed.</text>
+<text x="18" y="126.5" font-size="20" fill="#1c2430" textLength="206">8 of 17 checks are OK</text>
+<text x="18" y="178.4" font-size="17" font-weight="700" fill="#1c2430" textLength="155">Built into Windows</text>
+<rect x="18" y="194" width="824" height="353.5" fill="#ffffff"/>
+<rect x="19" y="195" width="71.5" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="29" y="216.6" font-size="13" font-weight="700" fill="#1c2430" textLength="41">Status</text>
+<rect x="91.5" y="195" width="317.7" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="216.6" font-size="13" font-weight="700" fill="#1c2430" textLength="40.7">Check</text>
+<rect x="410.1" y="195" width="430.9" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="420.1" y="216.6" font-size="13" font-weight="700" fill="#1c2430" textLength="63.7">How to fix</text>
+<rect x="19" y="231.5" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="241.5" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="255.1" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="231.5" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="255.3" font-size="15" fill="#1c2430" textLength="124.7">Secure Boot is on</text>
+<rect x="410.1" y="231.5" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="271" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="281" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="294.6" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="271" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="294.8" font-size="15" fill="#1c2430" textLength="195.2">Memory integrity is running</text>
+<rect x="410.1" y="271" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="310.5" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="320.5" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="334.1" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="310.5" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="334.3" font-size="15" fill="#1c2430" textLength="238.4">Login secrets are protected (LSA)</text>
+<rect x="410.1" y="310.5" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="350" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="360" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="373.6" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="350" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="373.8" font-size="15" fill="#1c2430" textLength="147.4">C: drive is encrypted</text>
+<rect x="410.1" y="350" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="389.5" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="399.5" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="413.1" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="389.5" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="413.3" font-size="15" fill="#1c2430" textLength="257.9">Firewall is on for every network type</text>
+<rect x="410.1" y="389.5" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="429" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="439" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="452.6" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="429" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="452.8" font-size="15" fill="#1c2430" textLength="156.2">Remote Desktop is off</text>
+<rect x="410.1" y="429" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="468.5" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="478.5" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="492.1" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="91.5" y="468.5" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="492.3" font-size="15" fill="#1c2430" textLength="264.8">Old SMBv1 file sharing is not installed</text>
+<rect x="410.1" y="468.5" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="508" width="71.5" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="518" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="531.5" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="91.5" y="508" width="317.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="101.5" y="531.8" font-size="15" fill="#1c2430" textLength="181.9">File extensions are visible</text>
+<rect x="410.1" y="508" width="430.9" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="420.1" y="531.8" font-size="15" fill="#1c2430" textLength="366.3">File Explorer &gt; View &gt; Show &gt; File name extensions</text>
+<text x="18" y="591.5" font-size="17" font-weight="700" fill="#1c2430" textLength="147.8">Set by harden.ps1</text>
+<rect x="18" y="607" width="824" height="438" fill="#ffffff"/>
+<rect x="19" y="608" width="64" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="29" y="629.5" font-size="13" font-weight="700" fill="#1c2430" textLength="41">Status</text>
+<rect x="84" y="608" width="373.7" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="629.5" font-size="13" font-weight="700" fill="#1c2430" textLength="40.7">Check</text>
+<rect x="458.7" y="608" width="382.3" height="35.5" fill="#edf0f4" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="629.5" font-size="13" font-weight="700" fill="#1c2430" textLength="63.7">How to fix</text>
+<rect x="19" y="644.5" width="64" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="654.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="668" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="644.5" width="373.7" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="668.3" font-size="15" fill="#1c2430" textLength="235.1">DNS blocks known malware sites</text>
+<rect x="458.7" y="644.5" width="382.3" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="668.3" font-size="15" fill="#1c2430" textLength="308.8">Run harden.ps1 (or use a VPN with malware</text>
+<text x="468.7" y="690.8" font-size="15" fill="#1c2430" textLength="81.7">filtering on)</text>
+<rect x="19" y="706.5" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="716.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="730" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="706.5" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="730.3" font-size="15" fill="#1c2430" textLength="91">LLMNR is off</text>
+<rect x="458.7" y="706.5" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="730.3" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="746" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="756" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="769.5" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="746" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="769.8" font-size="15" fill="#1c2430" textLength="223.9">NetBIOS is off on every adapter</text>
+<rect x="458.7" y="746" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="769.8" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="785.5" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="795.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="809" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="785.5" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="809.3" font-size="15" fill="#1c2430" textLength="286.2">Incoming mDNS blocked on public Wi-Fi</text>
+<rect x="458.7" y="785.5" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="809.3" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="825" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="835" width="44" height="19.5" rx="4" fill="#cdeed6"/>
+<text x="41.4" y="848.5" font-size="13" font-weight="600" fill="#12522a" textLength="19.1">OK</text>
+<rect x="84" y="825" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="848.8" font-size="15" fill="#1c2430" textLength="291.6">Network Discovery over Teredo is closed</text>
+<rect x="458.7" y="825" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="19" y="864.5" width="64" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="874.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="888" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="864.5" width="373.7" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="888.3" font-size="15" fill="#1c2430" textLength="333.2">No apps accept connections on public Wi-Fi (2</text>
+<text x="94" y="910.8" font-size="15" fill="#1c2430" textLength="46.5">found)</text>
+<rect x="458.7" y="864.5" width="382.3" height="61" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="888.3" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="926.5" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="936.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="950" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="926.5" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="950.3" font-size="15" fill="#1c2430" textLength="174.9">Remote Assistance is off</text>
+<rect x="458.7" y="926.5" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="950.3" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="966" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="976" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="989.5" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="966" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="989.8" font-size="15" fill="#1c2430" textLength="102.3">AutoPlay is off</text>
+<rect x="458.7" y="966" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="989.8" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<rect x="19" y="1005.5" width="64" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<rect x="29" y="1015.5" width="44" height="19.5" rx="4" fill="#b3261e"/>
+<text x="40.7" y="1029" font-size="13" font-weight="600" fill="#ffffff" textLength="20.6">FIX</text>
+<rect x="84" y="1005.5" width="373.7" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="94" y="1029.3" font-size="15" fill="#1c2430" textLength="294.4">Print Spooler refuses remote connections</text>
+<rect x="458.7" y="1005.5" width="382.3" height="38.5" fill="none" stroke="#d9dfe6" stroke-width="1"/>
+<text x="468.7" y="1029.3" font-size="15" fill="#1c2430" textLength="108.6">Run harden.ps1</text>
+<text x="18" y="1064.8" font-size="15" fill="#55606f" textLength="401.8">This page lists weak spots of one PC. Keep it to yourself.</text></svg>
