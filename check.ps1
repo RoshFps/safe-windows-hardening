@@ -1,9 +1,23 @@
 <#
 .SYNOPSIS
     Read-only security check-up. Changes nothing, needs no admin rights.
+.PARAMETER HtmlReport
+    Also save the result as a web page you can keep or print, for example -HtmlReport before.html
+.PARAMETER Json
+    Print the result as JSON instead of a table, for use in other scripts.
 .EXAMPLE
     .\check.ps1
+.EXAMPLE
+    .\check.ps1 -HtmlReport before.html
 #>
+[CmdletBinding()]
+param([string]$HtmlReport, [switch]$Json)
+
+# Find out about a wrong path now, not after all the checks have run
+if ($HtmlReport) {
+    $HtmlReport = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($HtmlReport)
+    if (-not (Test-Path -LiteralPath (Split-Path $HtmlReport) -PathType Container)) { throw "The folder for the report does not exist: $(Split-Path $HtmlReport)" }
+}
 
 function Get-RegValue($Path, $Name) {
     try { (Get-ItemProperty -Path $Path -Name $Name -ErrorAction Stop).$Name } catch { $null }
@@ -47,6 +61,44 @@ Test-Item 'harden' 'Remote Assistance is off' ((Get-RegValue 'HKLM:\SYSTEM\Curre
 Test-Item 'harden' 'AutoPlay is off' ((Get-RegValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers' 'DisableAutoplay') -eq 1) 'Run harden.ps1'
 Test-Item 'harden' 'Print Spooler refuses remote connections' ((Get-RegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers' 'RegisterSpoolerRemoteRpcEndPoint') -eq 2) 'Run harden.ps1'
 
-$results | Format-Table -AutoSize -Wrap
 $fix = @($results | Where-Object Status -eq 'FIX').Count
+
+if ($HtmlReport) {
+    function Protect($Text) { [System.Net.WebUtility]::HtmlEncode([string]$Text) }
+    $sections = foreach ($area in @(@('Base', 'Built into Windows'), @('harden', 'Set by harden.ps1'))) {
+        $rows = foreach ($r in $results | Where-Object Area -eq $area[0]) {
+            '<tr><td><span class="{0}">{1}</span></td><td>{2}</td><td>{3}</td></tr>' -f $r.Status.ToLower(), $r.Status, (Protect $r.Check), (Protect $r.'How to fix')
+        }
+        '<h2>{0}</h2><table><tr><th>Status</th><th>Check</th><th>How to fix</th></tr>{1}</table>' -f $area[1], ($rows -join '')
+    }
+    $page = @"
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Windows security check-up</title><style>
+body { margin: 0; background: #f4f6f8; color: #1c2430; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 28px 18px; }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 17px; margin: 26px 0 8px; } p { color: #55606f; margin: 4px 0; }
+.score { font-size: 20px; color: #1c2430; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px 10px; border: 1px solid #d9dfe6; vertical-align: top; } th { background: #edf0f4; font-size: 13px; }
+.ok, .fix { display: inline-block; width: 44px; text-align: center; border-radius: 4px; font-weight: 600; font-size: 13px; }
+.ok { background: #cdeed6; color: #12522a; } .fix { background: #b3261e; color: #fff; }
+</style></head><body><main>
+<h1>Windows security check-up</h1>
+<p>$(Get-Date -Format 'yyyy-MM-dd HH:mm'). Read-only check, nothing was changed.</p>
+<p class="score">$($results.Count - $fix) of $($results.Count) checks are OK</p>
+$($sections -join "`n")
+<p>This page lists weak spots of one PC. Keep it to yourself.</p>
+</main></body></html>
+"@
+    [System.IO.File]::WriteAllText($HtmlReport, $page, (New-Object System.Text.UTF8Encoding $false))
+}
+
+if ($Json) {
+    ConvertTo-Json -InputObject @($results | Select-Object Status, Area, Check, @{ Name = 'HowToFix'; Expression = { $_.'How to fix' } })
+    return
+}
+$results | Format-Table -AutoSize -Wrap
+if ($HtmlReport) { Write-Host "Report saved to $HtmlReport" }
 if ($fix) { Write-Host "$fix thing(s) to fix." -ForegroundColor Yellow } else { Write-Host 'Looking good - nothing to fix.' -ForegroundColor Green }
