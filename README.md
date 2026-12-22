@@ -29,6 +29,20 @@ Set-ExecutionPolicy -Scope Process Bypass           # allow scripts in THIS wind
 
 Changed your mind? `.\undo.ps1` puts it all back.
 
+### Save a report
+
+Keep a before and after picture of your PC as a web page:
+
+```powershell
+.\check.ps1 -HtmlReport before.html
+.\harden.ps1
+.\check.ps1 -HtmlReport after.html
+```
+
+![Check-up report listing each item as OK or FIX, with how to fix it](docs/report.svg)
+
+*Example with simulated results.* The report stays on your PC. It lists weak spots, so don't post it publicly. For scripts, `.\check.ps1 -Json` prints the same result as JSON.
+
 > Read the scripts before you run them. That's good practice for any script from the internet, including this one. They're short and commented.
 
 ---
@@ -86,7 +100,7 @@ Before changing anything, it creates a **System Restore point** as an extra safe
 
 | File | What it does |
 |---|---|
-| `check.ps1` | Read-only check-up. Shows OK / FIX for each item, with how to fix it. |
+| `check.ps1` | Read-only check-up. Shows OK / FIX for each item, with how to fix it. `-HtmlReport file.html` saves a report, `-Json` is for scripts. |
 | `harden.ps1` | Applies the changes above. Supports `-WhatIf` preview. |
 | `undo.ps1` | Restores everything from `backup.json`. |
 
